@@ -35,6 +35,8 @@ pnpm install
 pnpm run start
 ```
 
+Installer pre-commit-hooken med `pnpm run install-precommit-hooks`. Den retter og formaterer filene du committer, og kjører typesjekken.
+
 Skal du teste frontenden sammen med backenden må du først bygge appen slik at de bundlede filene kan serves av backenden fra `public`-mappen:
 
 ```shell script
