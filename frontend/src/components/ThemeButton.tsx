@@ -5,7 +5,7 @@ import { InternalHeader } from '@navikt/ds-react';
 
 import { useThemeState } from '../state/useTheme';
 
-interface ThemeButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {}
+type ThemeButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'>;
 
 export const ThemeButton: React.FC<ThemeButtonProps> = ({ ...rest }) => {
     const [theme, setTheme] = useThemeState();

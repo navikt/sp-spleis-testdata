@@ -32,7 +32,7 @@ const useSystemMessageTransitions = (messages: SystemMessageObject[]): UseSystem
     return [transitions, refs];
 };
 
-export const SystemMessages: React.FC = React.memo(() => {
+export const SystemMessages: React.FC = React.memo(function SystemMessages() {
     const [messages] = useSystemMessages();
     const [transitions, refs] = useSystemMessageTransitions(messages);
 

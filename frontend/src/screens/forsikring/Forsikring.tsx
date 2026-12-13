@@ -37,7 +37,7 @@ const sjekkRespons = async (response: Response): Promise<Response> => {
     return response;
 };
 
-export const Forsikring = React.memo(() => {
+export const Forsikring = React.memo(function Forsikring() {
     const { watch } = useFormContext();
     const addMessage = useAddSystemMessage();
 

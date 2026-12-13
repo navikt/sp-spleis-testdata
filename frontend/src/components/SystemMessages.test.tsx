@@ -12,7 +12,7 @@ vi.mock('@react-spring/web', () => ({
         div: ({ children }: { children: ReactNode }) => <div>{children}</div>,
     },
     useTransition:
-        (messages: SystemMessageObject[]) => (func: (style: {}, item: SystemMessageObject) => React.ReactNode) =>
+        (messages: SystemMessageObject[]) => (func: (style: object, item: SystemMessageObject) => React.ReactNode) =>
             messages.map((it) => func({}, it)),
 }));
 

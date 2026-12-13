@@ -10,7 +10,7 @@ import { FormInput } from '../components/FormInput';
 import { get } from '../io/api';
 import { validateFødselsnummer } from './formValidation';
 
-export const HentInntekt = React.memo(() => {
+export const HentInntekt = React.memo(function HentInntekt() {
     const {
         register,
         handleSubmit,

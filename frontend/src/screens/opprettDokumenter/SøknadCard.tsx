@@ -21,7 +21,7 @@ const formatDateString = (date: Date): string => format(date, 'yyyy-MM-dd');
 
 const nextDay = (date: Date): Date => addDays(date, 1);
 
-export const SøknadCard = React.memo(() => {
+export const SøknadCard = React.memo(function SøknadCard() {
     const { watch, register, formState } = useFormContext();
 
     const sykdomFom = watch('sykdomFom');

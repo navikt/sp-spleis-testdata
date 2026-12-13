@@ -3,7 +3,7 @@ import React from 'react';
 import { PlusCircleIcon } from '@navikt/aksel-icons';
 import { Button } from '@navikt/ds-react';
 
-interface AddCardButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type AddCardButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const AddButton: React.FC<AddCardButtonProps> = ({ children, ...rest }) => (
     <Button variant="tertiary" size="small" type="button" icon={<PlusCircleIcon aria-hidden />} {...rest}>

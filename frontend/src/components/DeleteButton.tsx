@@ -3,7 +3,7 @@ import React from 'react';
 import { TrashIcon } from '@navikt/aksel-icons';
 import { Button } from '@navikt/ds-react';
 
-interface DeleteButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type DeleteButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const DeleteButton: React.FC<DeleteButtonProps> = ({ children, ...rest }) => (
     <Button

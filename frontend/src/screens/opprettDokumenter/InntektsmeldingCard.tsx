@@ -117,7 +117,7 @@ const VedtaksperiodeIdHjelp = () => (
     </HelpText>
 );
 
-export const InntektsmeldingCard = React.memo(() => {
+export const InntektsmeldingCard = React.memo(function InntektsmeldingCard() {
     const { register, formState, setValue, watch } = useFormContext();
     const senderKunInntektsmelding = !watch('skalSendeSykmelding') && !watch('skalSendeSøknad');
 

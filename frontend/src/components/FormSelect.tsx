@@ -27,3 +27,5 @@ export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
         </Select>
     ),
 );
+
+FormSelect.displayName = 'FormSelect';

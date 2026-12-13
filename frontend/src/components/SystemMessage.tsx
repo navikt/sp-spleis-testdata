@@ -35,3 +35,5 @@ export const SystemMessage = React.forwardRef<HTMLDivElement, SystemMessageProps
         );
     },
 );
+
+SystemMessage.displayName = 'SystemMessage';

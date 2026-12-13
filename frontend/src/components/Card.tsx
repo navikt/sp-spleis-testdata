@@ -4,7 +4,7 @@ import { Box } from '@navikt/ds-react/Box';
 
 import styles from './Card.module.css';
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
+type CardProps = React.HTMLAttributes<HTMLDivElement>;
 
 export const Card: React.FC<CardProps> = ({ children, className, ...rest }) => (
     <Box

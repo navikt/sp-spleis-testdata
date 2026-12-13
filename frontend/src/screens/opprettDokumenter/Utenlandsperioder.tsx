@@ -12,7 +12,7 @@ import { validatePeriodeInnenforSøknadsperioden } from '../formValidation';
 
 type PeriodeId = string;
 
-export const Utenlandsperioder = React.memo(() => {
+export const Utenlandsperioder = React.memo(function Utenlandsperioder() {
     const { unregister, watch, getValues, trigger } = useFormContext();
     const sykdomFom = watch('sykdomFom');
     const sykdomTom = watch('sykdomTom');

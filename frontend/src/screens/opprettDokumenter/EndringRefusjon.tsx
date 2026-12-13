@@ -13,7 +13,7 @@ import { validateInntekt } from '../formValidation';
 
 type OpphørId = string;
 
-export const EndringRefusjon = React.memo(() => {
+export const EndringRefusjon = React.memo(function EndringRefusjon() {
     const { register, unregister, formState } = useFormContext();
 
     const [opphør, setOpphør] = useState<OpphørId[]>([]);

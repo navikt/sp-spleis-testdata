@@ -78,3 +78,5 @@ export const DatoFelt = React.forwardRef<HTMLInputElement, DatoFeltProps>(
         );
     },
 );
+
+DatoFelt.displayName = 'DatoFelt';

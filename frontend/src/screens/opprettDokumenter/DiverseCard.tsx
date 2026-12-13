@@ -14,7 +14,7 @@ const medlemskapssvar = ['JA', 'NEI', 'UAVKLART', 'UAVKLART_MED_BRUKERSPORSMAAL'
 
 export const IKKE_SEND = 'IKKE_SEND';
 
-export const DiverseCard = React.memo(() => {
+export const DiverseCard = React.memo(function DiverseCard() {
     const { register, watch } = useFormContext();
     const skalSendeSykmelding = watch('skalSendeSykmelding');
     const skalSendeSøknad = watch('skalSendeSøknad');

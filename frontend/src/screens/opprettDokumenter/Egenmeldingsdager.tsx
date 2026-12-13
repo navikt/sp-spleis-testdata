@@ -12,7 +12,7 @@ import { FormDatePicker } from '../../components/FormDatePicker';
 
 type DagId = string;
 
-export const Egenmeldingsdager = React.memo(() => {
+export const Egenmeldingsdager = React.memo(function Egenmeldingsdager() {
     const { watch, unregister } = useFormContext();
 
     const [dager, setDager] = useState<DagId[]>([]);

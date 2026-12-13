@@ -13,7 +13,7 @@ import { validateOptionalInntekt, validateOrganisasjonsnummer } from '../formVal
 
 type InntektFraNyttArbeidsforholdId = string;
 
-export const InntektFraNyttArbeidsforhold = React.memo(() => {
+export const InntektFraNyttArbeidsforhold = React.memo(function InntektFraNyttArbeidsforhold() {
     const { register, unregister, formState, watch } = useFormContext();
 
     const [inntektFraNyttArbeidsforhold, setInntektFraNyttArbeidsforhold] = useState<InntektFraNyttArbeidsforholdId[]>(

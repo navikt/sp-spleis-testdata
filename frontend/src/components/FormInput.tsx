@@ -54,3 +54,5 @@ function getErrorMessage(name: string | undefined, errors: FieldErrors | undefin
 
     return undefined;
 }
+
+FormInput.displayName = 'FormInput';

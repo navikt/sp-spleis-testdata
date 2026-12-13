@@ -6,7 +6,7 @@ import { VStack } from '@navikt/ds-react';
 import { FormInput } from '../../components/FormInput';
 import { validateSykdomsgrad } from '../formValidation';
 
-export const Sykmelding = React.memo(() => {
+export const Sykmelding = React.memo(function Sykmelding() {
     const { register, formState } = useFormContext();
 
     return (

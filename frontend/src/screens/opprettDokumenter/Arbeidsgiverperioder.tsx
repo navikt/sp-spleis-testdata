@@ -11,7 +11,7 @@ import { FormDatePicker } from '../../components/FormDatePicker';
 
 type PeriodeId = string;
 
-export const Arbeidsgiverperioder = React.memo(() => {
+export const Arbeidsgiverperioder = React.memo(function Arbeidsgiverperioder() {
     const { unregister } = useFormContext();
     const [perioder, setPerioder] = useState<PeriodeId[]>([]);
 

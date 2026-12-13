@@ -150,7 +150,7 @@ const createArbeidsgiverSvarerPayload = (
     };
 };
 
-export const OpprettDokumenter = React.memo(() => {
+export const OpprettDokumenter = React.memo(function OpprettDokumenter() {
     const form = useForm({
         defaultValues: {
             skalSendeSykmelding: true,
