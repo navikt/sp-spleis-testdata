@@ -57,13 +57,31 @@ val frontendKilder =
         "frontend/pnpm-lock.yaml",
         "frontend/pnpm-workspace.yaml",
         "frontend/tsconfig.json",
+        "frontend/.oxlintrc.json",
+        "frontend/.oxfmtrc.json",
         "frontend/vite.config.ts",
     )
+
+val frontendFormatsjekk by tasks.registering(PnpmTask::class) {
+    group = "frontend"
+    dependsOn(tasks.pnpmInstall)
+    pnpmCommand = listOf("run", "format:check")
+    inputs.files(frontendKilder)
+    outputs.upToDateWhen { true }
+}
 
 val frontendTypesjekk by tasks.registering(PnpmTask::class) {
     group = "frontend"
     dependsOn(tasks.pnpmInstall)
     pnpmCommand = listOf("run", "tsc")
+    inputs.files(frontendKilder)
+    outputs.upToDateWhen { true }
+}
+
+val frontendLint by tasks.registering(PnpmTask::class) {
+    group = "frontend"
+    dependsOn(tasks.pnpmInstall)
+    pnpmCommand = listOf("run", "lint")
     inputs.files(frontendKilder)
     outputs.upToDateWhen { true }
 }
@@ -86,7 +104,7 @@ val frontendBygg by tasks.registering(PnpmTask::class) {
 }
 
 tasks.named("check") {
-    dependsOn(frontendTypesjekk, frontendTest)
+    dependsOn(frontendLint, frontendFormatsjekk, frontendTypesjekk, frontendTest)
 }
 
 jib {
