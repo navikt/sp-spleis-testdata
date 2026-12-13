@@ -1,6 +1,6 @@
 .ClearMessagesButton {
-  position: fixed;
-  bottom: var(--ax-space-16);
-  right: var(--ax-space-32);
-  z-index: 1;
+    position: fixed;
+    bottom: var(--ax-space-16);
+    right: var(--ax-space-32);
+    z-index: 1;
 }

@@ -1,58 +1,56 @@
-import React, { useMemo } from "react";
-import styles from "./SystemMessages.module.css";
-import { useSystemMessages } from "../state/useSystemMessages";
-import { SystemMessage } from "./SystemMessage";
-import type { TransitionFn } from "@react-spring/web";
-import { animated, useTransition } from "@react-spring/web";
-import { ClearMessagesButton } from "./ClearMessagesButton";
+import React, { useMemo } from 'react';
+
+import type { TransitionFn } from '@react-spring/web';
+import { animated, useTransition } from '@react-spring/web';
+
+import { useSystemMessages } from '../state/useSystemMessages';
+import { ClearMessagesButton } from './ClearMessagesButton';
+import { SystemMessage } from './SystemMessage';
+
+import styles from './SystemMessages.module.css';
 
 type UseSystemMessageTransitionsResult = [
-  TransitionFn<SystemMessageObject, { opacity: number; height: number }>,
-  WeakMap<object, HTMLElement>,
+    TransitionFn<SystemMessageObject, { opacity: number; height: number }>,
+    WeakMap<object, HTMLElement>,
 ];
 
-const useSystemMessageTransitions = (
-  messages: SystemMessageObject[],
-): UseSystemMessageTransitionsResult => {
-  const refs = useMemo(() => new WeakMap<object, HTMLElement>(), []);
+const useSystemMessageTransitions = (messages: SystemMessageObject[]): UseSystemMessageTransitionsResult => {
+    const refs = useMemo(() => new WeakMap<object, HTMLElement>(), []);
 
-  const transitions = useTransition<
-    SystemMessageObject,
-    { opacity: number; height: number }
-  >(messages, {
-    keys: (item) => item.id,
-    from: { opacity: 0, height: 0 },
-    enter: (item) => async (start, _) => {
-      await start({ opacity: 1, height: refs.get(item)?.offsetHeight ?? 0 });
-    },
-    leave: [{ opacity: 0 }, { height: 0 }],
-    onRest: (result, _spring, item) => {
-      if (item && result.finished) refs.delete(item);
-    },
-  });
+    const transitions = useTransition<SystemMessageObject, { opacity: number; height: number }>(messages, {
+        keys: (item) => item.id,
+        from: { opacity: 0, height: 0 },
+        enter: (item) => async (start, _) => {
+            await start({ opacity: 1, height: refs.get(item)?.offsetHeight ?? 0 });
+        },
+        leave: [{ opacity: 0 }, { height: 0 }],
+        onRest: (result, _spring, item) => {
+            if (item && result.finished) refs.delete(item);
+        },
+    });
 
-  return [transitions, refs];
+    return [transitions, refs];
 };
 
 export const SystemMessages: React.FC = React.memo(() => {
-  const [messages] = useSystemMessages();
-  const [transitions, refs] = useSystemMessageTransitions(messages);
+    const [messages] = useSystemMessages();
+    const [transitions, refs] = useSystemMessageTransitions(messages);
 
-  return (
-    <>
-      {messages.length > 0 && <ClearMessagesButton />}
-      <div className={styles.SystemMessages}>
-        {transitions((style, it) => (
-          <animated.div style={{ ...style, marginBottom: "var(--ax-space-4)" }}>
-            <SystemMessage
-              ref={(ref) => {
-                if (ref) refs.set(it, ref);
-              }}
-              {...it}
-            />
-          </animated.div>
-        ))}
-      </div>
-    </>
-  );
+    return (
+        <>
+            {messages.length > 0 && <ClearMessagesButton />}
+            <div className={styles.SystemMessages}>
+                {transitions((style, it) => (
+                    <animated.div style={{ ...style, marginBottom: 'var(--ax-space-4)' }}>
+                        <SystemMessage
+                            ref={(ref) => {
+                                if (ref) refs.set(it, ref);
+                            }}
+                            {...it}
+                        />
+                    </animated.div>
+                ))}
+            </div>
+        </>
+    );
 });

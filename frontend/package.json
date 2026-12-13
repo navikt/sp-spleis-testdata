@@ -1,53 +1,53 @@
 {
-  "name": "spleis-testdata",
-  "version": "0.0.0",
-  "type": "module",
-  "description": "",
-  "engines": {
-    "node": "24",
-    "pnpm": "12"
-  },
-  "packageManager": "pnpm@12.21.0",
-  "scripts": {
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "tsc": "tsc",
-    "start": "vite",
-    "dev": "vite --host",
-    "build": "vite build",
-    "watch": "vite build --mode development --watch --emptyOutDir",
-    "serve": "vite preview",
-    "lint": "oxlint --report-unused-disable-directives",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check"
-  },
-  "license": "MIT",
-  "devDependencies": {
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.8",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "classnames": "^2.5.1",
-    "jsdom": "^27.2.0",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4",
-    "vitest": "^5.0.5"
-  },
-  "dependencies": {
-    "@navikt/aksel-icons": "^8.19.2",
-    "@navikt/ds-css": "^8.19.2",
-    "@navikt/ds-react": "^8.19.2",
-    "@react-spring/web": "^10.1.2",
-    "date-fns": "^4.4.0",
-    "nanoid": "^6.0.2",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-hook-form": "^7.90.0",
-    "react-router-dom": "^7.18.5"
-  }
+    "name": "spleis-testdata",
+    "version": "0.0.0",
+    "type": "module",
+    "description": "",
+    "engines": {
+        "node": "24",
+        "pnpm": "12"
+    },
+    "packageManager": "pnpm@12.21.0",
+    "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "tsc": "tsc",
+        "start": "vite",
+        "dev": "vite --host",
+        "build": "vite build",
+        "watch": "vite build --mode development --watch --emptyOutDir",
+        "serve": "vite preview",
+        "lint": "oxlint --report-unused-disable-directives",
+        "lint:fix": "oxlint --fix",
+        "format": "oxfmt",
+        "format:check": "oxfmt --check"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.1.2",
+        "classnames": "^2.5.1",
+        "jsdom": "^27.2.0",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.3.4",
+        "vitest": "^5.0.5"
+    },
+    "dependencies": {
+        "@navikt/aksel-icons": "^8.19.2",
+        "@navikt/ds-css": "^8.19.2",
+        "@navikt/ds-react": "^8.19.2",
+        "@react-spring/web": "^10.1.2",
+        "date-fns": "^4.4.0",
+        "nanoid": "^6.0.2",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "react-hook-form": "^7.90.0",
+        "react-router-dom": "^7.18.5"
+    }
 }

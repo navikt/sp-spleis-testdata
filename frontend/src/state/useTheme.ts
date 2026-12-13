@@ -1,13 +1,13 @@
-import { Theme, useAppContext } from "./AppContext";
+import { Theme, useAppContext } from './AppContext';
 
-export type { Theme } from "./AppContext";
+export type { Theme } from './AppContext';
 
 export const useTheme = (): Theme => {
-  const { theme } = useAppContext();
-  return theme;
+    const { theme } = useAppContext();
+    return theme;
 };
 
 export const useThemeState = (): [Theme, (theme: Theme) => void] => {
-  const { theme, setTheme } = useAppContext();
-  return [theme, setTheme];
+    const { theme, setTheme } = useAppContext();
+    return [theme, setTheme];
 };

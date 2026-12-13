@@ -1,41 +1,41 @@
-import React, { act, ReactNode } from "react";
-import { useSystemMessages } from "./useSystemMessages";
-import { AppProvider } from "./AppContext";
-import { describe, expect, it } from "vitest";
-import { renderHook } from "@testing-library/react";
+import React, { act, ReactNode } from 'react';
+import { describe, expect, it } from 'vitest';
 
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <AppProvider>{children}</AppProvider>
-);
+import { renderHook } from '@testing-library/react';
 
-describe("useSystemMessages", () => {
-  it("legger til melding", () => {
-    const { result } = renderHook(() => useSystemMessages(), { wrapper });
-    const [messages, { addMessage }] = result.current;
+import { AppProvider } from './AppContext';
+import { useSystemMessages } from './useSystemMessages';
 
-    expect(messages).toHaveLength(0);
+const wrapper = ({ children }: { children: ReactNode }) => <AppProvider>{children}</AppProvider>;
 
-    act(() => {
-      addMessage({ id: "en-melding", text: "En melding", dismissable: true });
+describe('useSystemMessages', () => {
+    it('legger til melding', () => {
+        const { result } = renderHook(() => useSystemMessages(), { wrapper });
+        const [messages, { addMessage }] = result.current;
+
+        expect(messages).toHaveLength(0);
+
+        act(() => {
+            addMessage({ id: 'en-melding', text: 'En melding', dismissable: true });
+        });
+
+        expect(result.current[0]).toHaveLength(1);
     });
 
-    expect(result.current[0]).toHaveLength(1);
-  });
+    it('fjerner melding', () => {
+        const { result } = renderHook(() => useSystemMessages(), { wrapper });
+        const [_, { addMessage, removeMessage }] = result.current;
 
-  it("fjerner melding", () => {
-    const { result } = renderHook(() => useSystemMessages(), { wrapper });
-    const [_, { addMessage, removeMessage }] = result.current;
+        act(() => {
+            addMessage({ id: 'en-melding', text: 'En melding', dismissable: true });
+        });
 
-    act(() => {
-      addMessage({ id: "en-melding", text: "En melding", dismissable: true });
+        expect(result.current[0]).toHaveLength(1);
+
+        act(() => {
+            removeMessage('en-melding');
+        });
+
+        expect(result.current[0]).toHaveLength(0);
     });
-
-    expect(result.current[0]).toHaveLength(1);
-
-    act(() => {
-      removeMessage("en-melding");
-    });
-
-    expect(result.current[0]).toHaveLength(0);
-  });
 });

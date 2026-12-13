@@ -1,30 +1,30 @@
-import React, { act, ReactNode } from "react";
-import { useTheme, useThemeState } from "./useTheme";
-import { AppProvider } from "./AppContext";
-import { describe, expect, it } from "vitest";
-import { renderHook } from "@testing-library/react";
+import React, { act, ReactNode } from 'react';
+import { describe, expect, it } from 'vitest';
 
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <AppProvider>{children}</AppProvider>
-);
+import { renderHook } from '@testing-library/react';
 
-describe("useTheme", () => {
-  it('returnerer theme og defaulter til "light"', () => {
-    const { result } = renderHook(() => useTheme(), { wrapper });
-    expect(result.current).toEqual("light");
-  });
+import { AppProvider } from './AppContext';
+import { useTheme, useThemeState } from './useTheme';
+
+const wrapper = ({ children }: { children: ReactNode }) => <AppProvider>{children}</AppProvider>;
+
+describe('useTheme', () => {
+    it('returnerer theme og defaulter til "light"', () => {
+        const { result } = renderHook(() => useTheme(), { wrapper });
+        expect(result.current).toEqual('light');
+    });
 });
 
-describe("useThemeState", () => {
-  it("setter theme i localstorage ved endring", () => {
-    const { result } = renderHook(() => useThemeState(), { wrapper });
-    expect(localStorage.getItem("theme")).toBeNull();
+describe('useThemeState', () => {
+    it('setter theme i localstorage ved endring', () => {
+        const { result } = renderHook(() => useThemeState(), { wrapper });
+        expect(localStorage.getItem('theme')).toBeNull();
 
-    act(() => {
-      result.current[1]("dark");
+        act(() => {
+            result.current[1]('dark');
+        });
+
+        expect(localStorage.getItem('theme')).toEqual('dark');
+        expect(result.current[0]).toEqual('dark');
     });
-
-    expect(localStorage.getItem("theme")).toEqual("dark");
-    expect(result.current[0]).toEqual("dark");
-  });
 });

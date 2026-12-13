@@ -1,81 +1,81 @@
-import React, { PropsWithChildren } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
-import { DeleteButton } from "./DeleteButton";
-import userEvent from "@testing-library/user-event";
-import { FormProvider, useForm } from "react-hook-form";
-import { validateFødselsnummer } from "../formValidation";
-import { FormInput } from "../../components/FormInput";
-import { AppProvider } from "../../state/AppContext";
-import { beforeEach, describe, expect, it, Mock, vi } from "vitest";
+import React, { PropsWithChildren } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
-vi.mock("../../io/environment", () => ({
-  Environment: {
-    Mode: "development",
-  },
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import { FormInput } from '../../components/FormInput';
+import { AppProvider } from '../../state/AppContext';
+import { validateFødselsnummer } from '../formValidation';
+import { DeleteButton } from './DeleteButton';
+
+vi.mock('../../io/environment', () => ({
+    Environment: {
+        Mode: 'development',
+    },
 }));
 
 global.fetch = vi.fn();
 
 const mockFetchError = () => {
-  (fetch as Mock).mockImplementationOnce(() =>
-    Promise.resolve({ status: 500 } as Response),
-  );
+    (fetch as Mock).mockImplementationOnce(() => Promise.resolve({ status: 500 } as Response));
 };
 
 const FormWrapper: React.FC<PropsWithChildren> = ({ children }) => {
-  const form = useForm();
-  return (
-    <AppProvider>
-      <FormProvider {...form}>
-        <form onSubmit={form.handleSubmit(() => null)}>
-          {children}
-          <FormInput
-            data-testid="fnr"
-            label="Fødselsnummer"
-            {...form.register("fnr", {
-              required: "Fødselsnummer må fylles ut",
-              validate: validateFødselsnummer,
-            })}
-          />
-        </form>
-      </FormProvider>
-    </AppProvider>
-  );
+    const form = useForm();
+    return (
+        <AppProvider>
+            <FormProvider {...form}>
+                <form onSubmit={form.handleSubmit(() => null)}>
+                    {children}
+                    <FormInput
+                        data-testid="fnr"
+                        label="Fødselsnummer"
+                        {...form.register('fnr', {
+                            required: 'Fødselsnummer må fylles ut',
+                            validate: validateFødselsnummer,
+                        })}
+                    />
+                </form>
+            </FormProvider>
+        </AppProvider>
+    );
 };
 
-describe("DeleteButton", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it("viser feilmelding om sletting feiler", async () => {
-    mockFetchError();
-    let errorCallbackWasCalled = false;
-    const errorCallback = (value: string | null) => {
-      if (value == null) return;
-      expect(value).toBe("Sletting av person feilet");
-      errorCallbackWasCalled = true;
-    };
-    render(<DeleteButton errorCallback={errorCallback} />, {
-      wrapper: FormWrapper,
+describe('DeleteButton', () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
     });
-    await userEvent.type(screen.getByRole("textbox"), "12345678900");
-    await userEvent.click(screen.getByRole("button"));
-    await waitFor(() => {
-      expect(fetch).toHaveBeenCalledTimes(1);
+
+    it('viser feilmelding om sletting feiler', async () => {
+        mockFetchError();
+        let errorCallbackWasCalled = false;
+        const errorCallback = (value: string | null) => {
+            if (value == null) return;
+            expect(value).toBe('Sletting av person feilet');
+            errorCallbackWasCalled = true;
+        };
+        render(<DeleteButton errorCallback={errorCallback} />, {
+            wrapper: FormWrapper,
+        });
+        await userEvent.type(screen.getByRole('textbox'), '12345678900');
+        await userEvent.click(screen.getByRole('button'));
+        await waitFor(() => {
+            expect(fetch).toHaveBeenCalledTimes(1);
+        });
+        expect(errorCallbackWasCalled).toBeTruthy();
     });
-    expect(errorCallbackWasCalled).toBeTruthy();
-  });
 
-  it("gjør ingenting om fødselsnummer ikke inneholder elleve tegn", async () => {
-    render(<DeleteButton errorCallback={vi.fn()} />, { wrapper: FormWrapper });
-    await userEvent.type(screen.getByRole("textbox"), "1234567890");
-    await userEvent.click(screen.getByRole("button"));
+    it('gjør ingenting om fødselsnummer ikke inneholder elleve tegn', async () => {
+        render(<DeleteButton errorCallback={vi.fn()} />, { wrapper: FormWrapper });
+        await userEvent.type(screen.getByRole('textbox'), '1234567890');
+        await userEvent.click(screen.getByRole('button'));
 
-    // Må vente litt, før vi kan sjekke at det ikke skjedde noe
-    await new Promise((r) => setTimeout(r, 500));
+        // Må vente litt, før vi kan sjekke at det ikke skjedde noe
+        await new Promise((r) => setTimeout(r, 500));
 
-    expect(fetch).toHaveBeenCalledTimes(0);
-    expect(screen.getByText("Slett")).to.exist;
-  });
+        expect(fetch).toHaveBeenCalledTimes(0);
+        expect(screen.getByText('Slett')).to.exist;
+    });
 });
