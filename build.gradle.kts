@@ -1,7 +1,5 @@
 import com.github.gradle.node.pnpm.task.PnpmTask
 
-group = "no.nav.helse"
-
 plugins {
     alias(libs.plugins.sykepenger.deployable)
     alias(libs.plugins.nodeGradle)

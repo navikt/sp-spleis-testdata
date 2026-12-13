@@ -1,8 +1,10 @@
-# <div style="display:flex;align-items:center"><img style="margin-right:16px;" src="https://raw.githubusercontent.com/navikt/helse-spleis-testdata/main/frontend/src/assets/logo.png" width="35" height="35">Spleis-testdata</div>
+# <div style="display:flex;align-items:center"><img style="margin-right:16px;" src="https://raw.githubusercontent.com/navikt/sp-spleis-testdata/main/frontend/src/assets/logo.png" width="35" height="35">Spleis-testdata</div>
 
 ## Beskrivelse
 
 Oppretter og manipulerer testdata for [spleis](https://www.github.com/navikt/helse-spleis). Appen kjører bare i dev, og har en frontend der utviklere og testere kan lage testpersoner og følge med på hva som skjer med dem.
+
+Imaget heter `sp-spleis-testdata` som repoet, men Nais-applikasjonen heter av historiske grunner `spleis-testdata` og ikke `sp-spleis-testdata`.
 
 ## Hva appen gjør
 

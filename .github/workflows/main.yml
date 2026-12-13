@@ -29,7 +29,7 @@ permissions:
   security-events: write # push sarif to github security
   id-token: write # for nais login
 
-# bygg-og-test og bygg-image er inlinet fra navikt/sykepenger-github-workflows (v1.0.10), fordi pnpm (via Gradle)
+# bygg-og-test og bygg-image er inlinet fra navikt/sp-github-workflows (v1.0.10), fordi pnpm (via Gradle)
 # trenger auth mot GitHub Packages for @navikt-pakker, og de delte workflowene har ikke støtte for det.
 jobs:
   bygg-og-test:
@@ -130,7 +130,7 @@ jobs:
   deploy-dev:
     name: Deploy til dev
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@b34afa2e28c72e92d6c3ef2f9607f982b0a8283f # v1.0.14
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
       manifest: .nais/spleis-testdata.yaml
       environment: dev-gcp
