@@ -268,7 +268,12 @@ internal class SøknadTest {
         val json = søknad(vedtak)!!
 
         assertValidJson(json)
-        val fravær = objectMapper.readTree(json).path("fravar").values().map { Triple(it.path("type").asString(), it.path("fom").asString(), it.path("tom").asString()) }
+        val fravær =
+            objectMapper
+                .readTree(json)
+                .path("fravar")
+                .values()
+                .map { Triple(it.path("type").asString(), it.path("fom").asString(), it.path("tom").asString()) }
         assertEquals(
             listOf(
                 Triple("FERIE", "$mandag", "$mandag"),

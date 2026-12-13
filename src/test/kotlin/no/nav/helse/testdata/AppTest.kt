@@ -255,10 +255,11 @@ class AppTest {
                     header("Content-Type", "application/json")
                     setBody(
                         data(
-                            søknad = søknadMedFravær(
-                                ferie = """{ "fom": "2020-01-10", "tom": "2020-01-15" }""",
-                                utenlands = """{ "fom": "2020-01-20", "tom": "2020-01-30" }""",
-                            ),
+                            søknad =
+                                søknadMedFravær(
+                                    ferie = """{ "fom": "2020-01-10", "tom": "2020-01-15" }""",
+                                    utenlands = """{ "fom": "2020-01-20", "tom": "2020-01-30" }""",
+                                ),
                         ),
                     )
                 }
@@ -358,8 +359,7 @@ class AppTest {
     private fun data(
         medlemskap: String = "",
         søknad: String = """{ "harAndreInntektskilder": true }""",
-    ) =
-        """
+    ) = """
         {
             $medlemskap
             "fnr": "fnr",

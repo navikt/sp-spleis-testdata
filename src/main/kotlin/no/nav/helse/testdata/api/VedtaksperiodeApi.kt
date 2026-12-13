@@ -77,8 +77,7 @@ internal fun Routing.registerVedtaksperiodeApi(mediator: RapidsMediator) {
                     traceUrl = gjeldendeTraceUrl(),
                     søknadId = søknadId.takeIf { sendtSøknad != null },
                 ),
-            )
-            .also {
+            ).also {
                 log.info("produsert dokumenter, se sikkerlogg/tjenestekall for fnr")
                 sikkerlogg.info("produsert dokumenter for fnr=$fnr")
             }
