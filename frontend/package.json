@@ -20,7 +20,18 @@
         "lint": "oxlint --report-unused-disable-directives",
         "lint:fix": "oxlint --fix",
         "format": "oxfmt",
-        "format:check": "oxfmt --check"
+        "format:check": "oxfmt --check",
+        "install-precommit-hooks": "cd .. && husky frontend/.husky",
+        "lint-staged": "lint-staged"
+    },
+    "lint-staged": {
+        "*.{ts,tsx}": [
+            "oxlint --fix --no-error-on-unmatched-pattern",
+            "oxfmt --no-error-on-unmatched-pattern"
+        ],
+        "*.{js,mjs,css,scss,md,json,yml,yaml}": [
+            "oxfmt --no-error-on-unmatched-pattern"
+        ]
     },
     "license": "MIT",
     "devDependencies": {
@@ -31,7 +42,9 @@
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.1.2",
         "classnames": "^2.5.1",
+        "husky": "^9.1.7",
         "jsdom": "^27.2.0",
+        "lint-staged": "^17.6.3",
         "oxfmt": "^0.81.0",
         "oxlint": "^1.96.0",
         "typescript": "^7.0.2",
