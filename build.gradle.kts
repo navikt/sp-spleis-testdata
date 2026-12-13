@@ -38,7 +38,7 @@ dependencies {
 node {
     download = true
     version = "24.21.0"
-    pnpmVersion = "10.28.0"
+    pnpmVersion = "12.21.0"
     // Repositoryet for Node-distribusjonen er satt opp i settings.gradle.kts (FAIL_ON_PROJECT_REPOS)
     distBaseUrl.set(null as String?)
     nodeProjectDir = layout.projectDirectory.dir("frontend")
