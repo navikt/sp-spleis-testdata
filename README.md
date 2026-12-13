@@ -2,7 +2,7 @@
 
 ## Beskrivelse
 
-Oppretter og manipulerer testdata for [spleis](https://www.github.com/navikt/helse-spleis). Appen kjører bare i dev, og har en frontend der utviklere og testere kan lage testpersoner og følge med på hva som skjer med dem.
+Oppretter og manipulerer testdata for [spleis](https://www.github.com/navikt/sp-spleis). Appen kjører bare i dev, og har en frontend der utviklere og testere kan lage testpersoner og følge med på hva som skjer med dem.
 
 Imaget heter `sp-spleis-testdata` som repoet, men Nais-applikasjonen heter av historiske grunner `spleis-testdata` og ikke `sp-spleis-testdata`.
 
