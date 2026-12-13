@@ -17,7 +17,10 @@
     "build": "vite build",
     "watch": "vite build --mode development --watch --emptyOutDir",
     "serve": "vite preview",
-    "prettier": "prettier ./src --write"
+    "lint": "oxlint --report-unused-disable-directives",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "license": "MIT",
   "devDependencies": {
@@ -29,7 +32,8 @@
     "@vitejs/plugin-react": "^6.1.2",
     "classnames": "^2.5.1",
     "jsdom": "^27.2.0",
-    "prettier": "^3.9.10",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
     "vitest": "^5.0.5"
